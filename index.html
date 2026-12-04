@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sube la línea</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--ink:#1b1740;--pap:#fff8e7;--org:#ff7a3d;--yel:#ffd23f;--mut:#5b5680;--acc:#ffd23f;--gold:#ffd23f;--H:'Lilita One','Baloo 2',system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:'Nunito',system-ui,sans-serif;font-weight:800;color:var(--ink);background-color:#59c9f5;background-image:radial-gradient(#ffffff66 2.5px,transparent 3px);background-size:30px 30px;overflow-x:hidden;user-select:none}
+body::before,body::after{content:'';position:fixed;border-radius:50%;border:4px solid var(--ink);z-index:0;pointer-events:none}
+body::before{width:260px;height:260px;background:var(--yel);left:-100px;bottom:-100px;animation:fl 7s ease-in-out infinite}
+body::after{width:170px;height:170px;background:#ff5d8f;right:-60px;top:70px;animation:fl 9s ease-in-out infinite reverse}
+@keyframes fl{50%{transform:translateY(-22px) rotate(8deg)}}
+.app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 18px 34px;min-height:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.top span{display:flex;gap:8px}
+.ib{background:#fff;border:3px solid var(--ink);color:var(--ink);border-radius:12px;box-shadow:0 3px 0 var(--ink);font:400 15px var(--H);padding:7px 14px;cursor:pointer}
+.ib:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.ib.off{opacity:.55}
+h1{font:400 clamp(44px,12vw,80px)/.95 var(--H);margin:20px 0 10px;text-align:center;color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;text-shadow:0 7px 0 var(--ink);transform:rotate(-2deg);letter-spacing:.01em}
+.sub{text-align:center;font-size:18px;margin:6px auto 24px;max-width:480px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px 14px;box-shadow:0 4px 0 var(--ink)}
+.card{background:var(--pap);border:4px solid var(--ink);border-radius:24px;box-shadow:0 7px 0 var(--ink);padding:20px;margin-bottom:20px;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.88) translateY(10px);opacity:0}}
+.lbl{font:400 22px var(--H);margin-bottom:12px;display:block}
+.hint{font-size:14px;margin:12px 0 0;color:var(--mut)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:16px}
+.step b{font:400 44px var(--H);min-width:44px;text-align:center}
+.step .ib{width:48px;height:48px;font-size:26px;padding:0}
+.chip{padding:8px 20px;border-radius:14px;background:#fff;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);color:var(--ink);font:400 20px var(--H);cursor:pointer;display:inline-block}
+.chip.on{background:var(--yel);transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.names input{font:800 16px 'Nunito',sans-serif;color:var(--ink);background:#fff;border:4px solid;border-radius:14px;box-shadow:0 3px 0 var(--ink);padding:10px;width:100%;outline:none}
+.btn{font:400 26px var(--H);border:4px solid var(--ink);border-radius:20px;padding:12px 38px;cursor:pointer;color:#fff;background:var(--org);box-shadow:0 7px 0 var(--ink);text-shadow:0 2px 0 var(--ink);letter-spacing:.02em}
+.btn:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
+.center{text-align:center}
+.q{font:400 clamp(24px,5.5vw,34px)/1.2 var(--H);margin:0;text-align:center}
+.win{font-size:clamp(38px,10vw,60px);color:var(--yel);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--ink)}
+.pill{display:inline-block;padding:4px 14px;border-radius:999px;border:3px solid var(--ink);font:400 16px var(--H);color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.val{display:table;margin:10px auto 4px;font:400 clamp(34px,10vw,58px)/1 var(--H);background:#fff;border:4px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);padding:6px 26px;font-variant-numeric:tabular-nums}
+.track{position:relative;height:50vh;min-height:280px;margin:14px auto 18px;width:min(330px,100%);touch-action:none;cursor:ns-resize;border-radius:22px;background:#fff;border:4px solid var(--ink);box-shadow:0 7px 0 var(--ink);overflow:hidden}
+.fill{position:absolute;bottom:0;right:14px;width:34%;border:3px solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0;background-image:repeating-linear-gradient(45deg,#ffffff55 0 10px,transparent 10px 20px)}
+.hnd{position:absolute;left:0;right:0;height:6px;margin-bottom:-3px;background:var(--ink)!important}
+.hnd::after{content:'';position:absolute;right:6px;top:-11px;width:28px;height:28px;border-radius:50%;background:currentColor;border:4px solid var(--ink)}
+.tk{position:absolute;left:0;height:2px;background:var(--ink)}
+.tk.M{width:34px;height:4px}
+.tk.m{width:13px}
+.tl{position:absolute;left:42px;font:400 15px var(--H);margin-bottom:-9px}
+.rv{position:relative;height:48vh;min-height:290px;border-radius:22px;background:#fff;border:4px solid var(--ink);box-shadow:0 7px 0 var(--ink);overflow:hidden;margin:6px 0 20px}
+.ln{position:absolute;left:0;right:0;height:5px;margin-bottom:-2.5px;box-shadow:0 0 0 2px var(--ink);transition:bottom 1.4s cubic-bezier(.3,1.4,.5,1)}
+.ln span{position:absolute;top:-30px;padding:1px 10px;border-radius:999px;border:3px solid var(--ink);font:400 15px var(--H);color:var(--ink);white-space:nowrap}
+.ln.ans{background:var(--yel)}
+.ln.ans span{background:var(--yel);right:8px;left:auto;top:10px;font-size:17px}
+.rk{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:#fff;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);margin-bottom:12px;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.rk .pos{font:400 20px var(--H);width:40px;height:40px;border-radius:50%;background:var(--yel);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+.rk .nm{flex:1;font-weight:900;font-size:18px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:3px solid var(--ink);margin-right:8px;vertical-align:-1px}
+.rk small{display:block;color:var(--mut);font-weight:700;font-size:14px}
+.rk .pt{font:400 26px var(--H);color:var(--org)}
+.score{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 20px}
+.hide{display:none}
+.cf{position:fixed;top:-20px;border:2px solid var(--ink);animation:fall linear forwards;pointer-events:none;z-index:5}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style></head><body>
+<div class="app">
+ <div class="top"><span class="pill" id="rd" style="background:var(--acc)">&nbsp;</span><span><button class="ib" id="bm">Música</button><button class="ib" id="bs">Sonido</button></span></div>
+ <div id="v"></div>
+</div>
+<script>
+const Q=[
+["Abejas en una colmena en pleno verano",50000],["Huesos de un adulto",206],["Dientes de un adulto (con muelas del juicio)",32],["Latidos del corazón humano en un día",100000],
+["Kilómetros de la Tierra a la Luna",384400],["Altura del Everest en metros",8849],["Pisos del Burj Khalifa",163],["Habitantes del planeta Tierra",8100000000],
+["Habitantes de España",48000000],["Habitantes de la ciudad de Badajoz",150000],["Kilómetros de la Gran Muralla China",21196],["Teclas de un piano",88],
+["Segundos que tiene un día",86400],["Minutos que tiene una semana",10080],["Kilómetros del río Amazonas",6400],["Kilómetros del río Nilo",6650],
+["Kilómetros del río Tajo",1007],["Velocidad de la luz en km por segundo",299792],["Velocidad del sonido en metros por segundo",343],["Kilómetros de la Tierra al Sol",149600000],
+["Diámetro de la Tierra en kilómetros",12742],["Años de antigüedad de la pirámide de Keops",4600],["Altura de la Torre Eiffel en metros",330],["Profundidad de la Fosa de las Marianas en metros",10935],
+["Cabellos en una cabeza humana",100000],["Células del cuerpo humano",37000000000000],["Litros de agua de una piscina olímpica",2500000],["Peso de una ballena azul en kilos",150000],
+["Peso de un elefante africano en kilos",6000],["Especies de insectos descritas",1000000],["Granos de arroz en un kilo",50000],["Copas de Europa del Real Madrid hasta 2025",15],
+["Espectadores en el estadio Santiago Bernabéu",83000],["Palabras de El Quijote",380000],["Idiomas que se hablan en el mundo",7100],["Países miembros de la ONU",193],
+["Músculos del cuerpo humano",650],["Superficie de España en km²",506000],["Superficie de Extremadura en km²",41634],["Cartas de la baraja española",40],
+["Latidos por minuto de un colibrí",1200],["Aleteos por segundo de un colibrí",50],["Años que puede vivir una tortuga gigante",150],["Velocidad del guepardo en km/h",110],
+["Récord de velocidad de un tren (TGV) en km/h",575],["Años luz de diámetro de la Vía Láctea",100000],["Estrellas en la Vía Láctea",200000000000],["Edad del universo en años",13800000000],
+["Edad de la Tierra en años",4540000000],["Años desde que se extinguieron los dinosaurios",66000000],["Kilómetros que recorre la Tierra alrededor del Sol en un año",940000000],["Temperatura de la superficie del Sol en °C",5500],
+["Temperatura del núcleo del Sol en °C",15000000],["Elementos de la Biblioteca del Congreso de EE. UU.",170000000],["Horas de vídeo subidas a YouTube cada minuto",500],["Personas con acceso a internet en el mundo",5400000000],
+["Entradas del diccionario de la RAE",93000],["Veces que parpadeamos al día",15000],["Respiraciones que hacemos al día",20000],["Kilómetros de vasos sanguíneos de un adulto",100000],
+["Neuronas del cerebro humano",86000000000],["Kilómetros de la Gran Barrera de Coral",2300],["Superficie del Sáhara en km²",9200000],["Superficie de Rusia en km²",17100000],
+["Superficie de Mónaco en km²",2],["Habitantes del Vaticano",800],["Habitantes del área de Tokio",37000000],["Habitantes de Madrid capital",3300000],
+["Habitantes de Extremadura",1050000],["Altura del Teide en metros",3715],["Islas de Filipinas",7600],["Islas de Indonesia",17000],
+["Volcanes activos en el mundo",1350],["Terremotos detectados al año en el mundo",500000],["Rayos que caen en la Tierra cada segundo",100],["Litros de agua para producir 1 kg de carne de vaca",15000],
+["Litros de agua para fabricar una camiseta de algodón",2700],["Botellas de plástico que se compran cada minuto",1000000],["Aviones en el aire en un momento dado",10000],["Vuelos comerciales cada día en el mundo",100000],
+["Metros de eslora del Titanic",269],["Personas a bordo del Titanic",2224],["Estrellas del Paseo de la Fama de Hollywood",2700],["Visitantes del Louvre en un año",8500000],
+["Huesos de las dos manos juntas",54],["Kilómetros de la costa de Australia",25760],["Pasos que da una persona en toda su vida",150000000],["Litros de sangre bombeados por el corazón en un día",7000],
+["Metros cuadrados de un campo de fútbol profesional",7140],["Estaciones del Metro de Madrid",302],["Pasajeros diarios del metro de Tokio",8700000],
+["Palabras que dice una persona al día",16000],["Horas que dormimos en toda la vida",230000],["Kilos de basura por persona al año en España",470],
+["Kilómetros de autopistas y autovías de España",17000],
+["Páginas de la Biblia",1200],["Gotas de agua en un litro",20000],
+["Estrellas visibles a simple vista en una noche despejada",4500],["Altura de la estatua de la Libertad con pedestal en metros",93],["Kilómetros de largo de la cordillera de los Andes",7000],["Metros de altura del Salto Ángel",979],["Habitantes de la India",1430000000],["Habitantes de Mérida (Badajoz)",60000],["Kilómetros de la Ruta 66",3940],["Latidos del corazón de un ratón por minuto",600]
+];
+const COL=['#e76f6f','#5eb8c9','#e9c46a','#8cc084','#b08fd8','#e8956a','#d98cb3','#7aa2e0'];
+const NUMS=['','mil','M'];
+let G={},A=null,mus=true,sfxOn=true,step=0;
+const $=s=>document.querySelector(s),V=$('#v');
+const fmt=n=>Math.round(n).toLocaleString('es-ES');
+function lbl(d){const v=Math.pow(10,d);if(v<1e3)return fmt(v);if(v<1e6)return fmt(v/1e3)+' mil';if(v<1e9)return fmt(v/1e6)+' M';if(v<1e12)return fmt(v/1e9)+' mil M';return fmt(v/1e12)+' B'}
+/* audio */
+function ctx(){if(!A){A=new (window.AudioContext||window.webkitAudioContext)()}if(A.state==='suspended')A.resume()}
+function tone(f,d,t='sine',v=.15,w=0){if(!A)return;const o=A.createOscillator(),g=A.createGain(),n=A.currentTime+w;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v*.55,n+.015);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(A.destination);o.start(n);o.stop(n+d+.05)}
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function sfx(k,x=0){if(!sfxOn||!A)return;
+ if(k==='click'){tone(660,.1,'triangle',.15);tone(990,.12,'triangle',.1,.05)}
+ if(k==='tick')tone(260+x*110,.04,'sine',.05);
+ if(k==='lock'){tone(300,.12,'sine',.1);tone(600,.2,'triangle',.15,.08)}
+ if(k==='rise')tone(300+x*60,.4,'sine',.12);
+ if(k==='ans'){[72,76,79,84].forEach((m,i)=>tone(mf(m),.4,'triangle',.18,i*.1))}
+ if(k==='win'){[72,76,79,84,79,84,88].forEach((m,i)=>tone(mf(m),.5,'triangle',.2,i*.14))}}
+$('#bs').onclick=()=>{ctx();sfxOn=!sfxOn;$('#bs').textContent=sfxOn?'Sonido':'Sin sonido';sfx('click')}
+const au=new Audio('musica.mp3');au.loop=true;au.volume=.35;let started=false;
+au.onerror=()=>{au.removeAttribute('src');au.load()};
+document.addEventListener('pointerdown',()=>{if(!started&&au.getAttribute('src')){started=true;au.play().catch(()=>{})}},{once:true});
+$('#bm').onclick=()=>{if(!au.getAttribute('src')){sfx('click');return}au.paused?au.play():au.pause()};
+au.onplay=()=>$('#bm').classList.remove('off');au.onpause=()=>$('#bm').classList.add('off');
+$('#bm').classList.add('off');
+/* menu */
+function menu(){const n=G.n||2,r=G.rounds||5;G.n=n;G.rounds=r;G.names=G.names||[];
+ $('#rd').textContent='Nueva partida';
+ V.innerHTML=`<h1>Sube la línea</h1><p class="sub">Estima la cantidad colocando tu línea en la regla. La escala no tiene límite.</p>
+ <div class="card"><span class="lbl">Jugadores</span><div class="step"><button class="ib" id="m1">−</button><b>${n}</b><button class="ib" id="p1">+</button></div></div>
+ <div class="card"><span class="lbl">Nombres</span><div class="names">${Array.from({length:n},(_,i)=>`<input data-i="${i}" style="border-color:${COL[i]}" maxlength="14" value="${G.names[i]||''}" placeholder="Jugador ${i+1}">`).join('')}</div></div>
+ <div class="card"><span class="lbl">Rondas</span><div class="row">${[3,5,10,15,20].map(x=>`<button class="chip ${x===r?'on':''}" data-r="${x}">${x}</button>`).join('')}</div></div>
+ <div class="center"><button class="btn" id="go">Empezar</button></div>`;
+ $('#m1').onclick=()=>{ctx();sfx('click');G.n=Math.max(2,n-1);menu()};
+ $('#p1').onclick=()=>{ctx();sfx('click');G.n=Math.min(8,n+1);menu()};
+ V.querySelectorAll('.names input').forEach(e=>e.oninput=()=>G.names[e.dataset.i]=e.value);
+ V.querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>{ctx();sfx('click');G.rounds=+e.dataset.r;menu()});
+ $('#go').onclick=()=>{ctx();sfx('ans');start()}}
+function start(){G.nm=Array.from({length:G.n},(_,i)=>(G.names[i]||'').trim()||'Jugador '+(i+1));
+ G.qs=[...Q].sort(()=>Math.random()-.5).slice(0,G.rounds);G.sc=G.nm.map(()=>0);G.r=0;round()}
+function round(){G.q=G.qs[G.r];G.g=[];G.cur=0;$('#rd').textContent=`Ronda ${G.r+1} / ${G.rounds}`;turn()}
+function scoreBar(){return `<div class="score">${G.nm.map((n,i)=>`<span class="pill" style="background:${COL[i]}">${n}: ${G.sc[i]}</span>`).join('')}</div>`}
+function turn(){const i=G.cur;
+ V.innerHTML=scoreBar()+`<div class="card center"><p class="q">Pásale el dispositivo a</p><p><span class="pill" style="background:${COL[i]};font-size:30px;padding:6px 22px">${G.nm[i]}</span></p><p style="color:var(--mut)">Que nadie más mire la pantalla.</p><button class="btn" id="rdy">Estoy listo</button></div>`;
+ $('#rdy').onclick=()=>{sfx('click');play()}}
+/* regla */
+function play(){const i=G.cur;let p=0,md=0,last=0,drag=false,ly=0;
+ V.innerHTML=`<div class="card"><p class="q">${G.q[0]}</p></div>
+ <div class="center"><span class="pill" style="background:${COL[i]}">${G.nm[i]}</span></div>
+ <div class="val" id="val">1</div>
+ <div class="track" id="tr"><div class="fill" id="fl" style="background-color:${COL[i]}"></div><div id="tks"></div><div class="hnd" id="hn" style="background:${COL[i]};color:${COL[i]}"></div></div>
+ <p class="center" style="opacity:.8;margin:4px">Arrastra arriba o abajo. La regla crece sin límite.</p>
+ <div class="center"><button class="btn" id="fix">Fijar mi línea</button></div>`;
+ const tr=$('#tr');
+ function draw(){const m=Math.max(4,Math.ceil(p/.8));
+  if(m!==md){md=m;let h='';for(let d=0;d<=m;d++){h+=`<div class="tk M" style="bottom:${d/m*100}%"></div><div class="tl" style="bottom:${d/m*100}%">${lbl(d)}</div>`;if(d<m)for(let k=2;k<10;k++)h+=`<div class="tk m" style="bottom:${(d+Math.log10(k))/m*100}%"></div>`}
+  $('#tks').innerHTML=h}
+  const b=p/md*100;$('#hn').style.bottom=b+'%';$('#fl').style.height=b+'%';$('#val').textContent=fmt(Math.pow(10,p))}
+ draw();
+ tr.onpointerdown=e=>{ctx();drag=true;ly=e.clientY;tr.setPointerCapture(e.pointerId)};
+ tr.onpointerup=tr.onpointercancel=()=>drag=false;
+ tr.onpointermove=e=>{if(!drag)return;const dy=ly-e.clientY;ly=e.clientY;p=Math.max(0,p+dy/tr.clientHeight*md);draw();const s=Math.floor(p*12);};
+ $('#fix').onclick=()=>{sfx('lock');G.g.push(p);G.cur++;G.cur<G.n?turn():reveal()}}
+/* revelación */
+function reveal(){const a=Math.log10(G.q[1]),mx=Math.max(a,...G.g)+.4,m=Math.max(4,Math.ceil(mx));
+ const ord=G.g.map((p,i)=>({i,p,d:Math.abs(p-a)})).sort((x,y)=>x.d-y.d);
+ let pos=[],prev=-1;ord.forEach((o,k)=>{o.r=(k>0&&Math.abs(o.d-ord[k-1].d)<1e-9)?ord[k-1].r:k;pos[o.i]=G.n-o.r;G.sc[o.i]+=G.n-o.r});
+ let t='';for(let d=0;d<=m;d++)t+=`<div class="tk M" style="bottom:${d/m*100}%"></div><div class="tl" style="bottom:${d/m*100}%">${lbl(d)}</div>`;
+ const lines=G.g.map((p,i)=>`<div class="ln" id="l${i}" data-b="${p/m*100}" style="bottom:0;color:${COL[i]};background:${COL[i]}"><span style="background:${COL[i]};left:${6+i*(78/G.n)}%">${G.nm[i]}</span></div>`).join('');
+ const medals=['1º','2º','3º'];
+ V.innerHTML=`<div class="card"><p class="q">${G.q[0]}</p></div><div class="rv">${t}${lines}<div class="ln ans" id="la" data-b="${a/m*100}" style="bottom:0"><span>${fmt(G.q[1])}</span></div></div>
+ <div id="rk" class="hide">${ord.map((o,k)=>`<div class="rk" style="animation-delay:${k*.12}s"><span class="pos">${medals[o.r]||o.r+1+'º'}</span><span class="nm"><b class="dot" style="background:${COL[o.i]}"></b>${G.nm[o.i]}<small>puso ${fmt(Math.pow(10,o.p))}</small></span><span class="pt">+${pos[o.i]}</span></div>`).join('')}
+ <div class="center" style="margin-top:12px"><button class="btn" id="nx">${G.r+1<G.rounds?'Siguiente ronda':'Ver resultado'}</button></div></div>`;
+ G.g.forEach((_,i)=>setTimeout(()=>{sfx('rise',i);requestAnimationFrame(()=>{const e=$('#l'+i);e.style.bottom=e.dataset.b+'%'})},500+i*650));
+ setTimeout(()=>{sfx('ans');const e=$('#la');e.style.bottom=e.dataset.b+'%'},700+G.n*650);
+ setTimeout(()=>{$('#rk').classList.remove('hide');sfx('lock');$('#rk').scrollIntoView({behavior:'smooth',block:'end'})},2500+G.n*650);
+ setTimeout(()=>{const b=$('#nx');if(b)b.onclick=()=>{sfx('click');G.r++;G.r<G.rounds?round():end()}},0)}
+function end(){const o=G.nm.map((n,i)=>({n,i,s:G.sc[i]})).sort((a,b)=>b.s-a.s),top=o[0].s,w=o.filter(x=>x.s===top);
+ $('#rd').textContent='Resultado final';sfx('win');
+ const em=['🎉','✨','🏆','⭐','🎊'];for(let k=0;k<60;k++){const c=document.createElement('div');c.className='cf';c.style.background=COL[k%8];c.style.width='8px';c.style.height='14px';c.style.borderRadius='2px';c.style.left=Math.random()*100+'%';c.style.animationDuration=2.5+Math.random()*3+'s';c.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),8000)}
+ V.innerHTML=`<h1>${w.length>1?'Empate':'Ganador'}</h1><div class="card center"><p class="q win">${w.map(x=>x.n).join(' y ')}</p><p>${top} puntos</p></div>
+ ${o.map((x,k)=>`<div class="rk"><span class="pos">${k+1+'º'}</span><span class="nm"><b class="dot" style="background:${COL[x.i]}"></b>${x.n}</span><span class="pt">${x.s} pts</span></div>`).join('')}
+ <div class="center" style="margin-top:14px"><button class="btn" id="ag">Jugar otra vez</button></div>`;
+ $('#ag').onclick=()=>{sfx('click');menu()}}
+menu();
+</script></body></html>
